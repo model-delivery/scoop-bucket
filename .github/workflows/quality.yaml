@@ -1,0 +1,35 @@
+# The checks, once. The other workflows call this one.
+name: Quality
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Write the manifest for this version first, and check that. Empty checks the manifest as committed.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  script:
+    name: The script that writes the manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash scripts/test.sh
+
+  scoop:
+    name: Install with Scoop and run
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Write the manifest for the version asked for
+        if: inputs.version != ''
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: bash scripts/update.sh "$VERSION"
+      - shell: pwsh
+        run: ./scripts/scoop-check.ps1
