@@ -1,18 +1,18 @@
 {
-    "version": "0.8.2",
+    "version": "0.9.0",
     "description": "Self-hosted registry and Hugging Face mirror for AI models and datasets",
     "homepage": "https://model.delivery",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/model-delivery/registry/releases/download/v0.8.2/modelctl_0.8.2_windows_amd64.zip",
-            "hash": "f3b02b85b088cd01aedaaebaffac55e94e89eb8757b4488bfcc9cc7444fb1dc8",
-            "extract_dir": "modelctl_0.8.2_windows_amd64"
+            "url": "https://github.com/model-delivery/registry/releases/download/v0.9.0/modelctl_0.9.0_windows_amd64.zip",
+            "hash": "41860ad21fff7dd9d9646a0d1871a945fcc781d5a0e73b53737fe78e66b71046",
+            "extract_dir": "modelctl_0.9.0_windows_amd64"
         },
         "arm64": {
-            "url": "https://github.com/model-delivery/registry/releases/download/v0.8.2/modelctl_0.8.2_windows_arm64.zip",
-            "hash": "36034232599ab52bd9f4d68cd5f34849508846e0c391b4ce2041fc0b227eb13c",
-            "extract_dir": "modelctl_0.8.2_windows_arm64"
+            "url": "https://github.com/model-delivery/registry/releases/download/v0.9.0/modelctl_0.9.0_windows_arm64.zip",
+            "hash": "d7dfd8a90e968a2080985253e3ab76008b8ff7646044dd0ae701c894c94ef2a2",
+            "extract_dir": "modelctl_0.9.0_windows_arm64"
         }
     },
     "bin": "modelctl.exe",
